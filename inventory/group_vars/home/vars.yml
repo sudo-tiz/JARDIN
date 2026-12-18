@@ -1,4 +1,15 @@
 ---
+# MASH service settings for hosts in the `home` group.
+########################################################################
+#                                                                      #
+# devture-postgres                                                     #
+#                                                                      #
+########################################################################
+
+postgres_enabled: true
+postgres_connection_password: "{{ vault_postgres_connection_password }}"
+
+
 ########################################################################
 #                                                                      #
 # nextcloud                                                            #
@@ -20,7 +31,6 @@ nextcloud_apps_to_install_custom:
   - previewgenerator
   - richdocuments
   - tasks
-  # shipped 
   - admin_audit
   - bruteforcesettings
   - photos
@@ -68,34 +78,3 @@ vaultwarden_config_admin_token: "{{ vault_vaultwarden_config_admin_token }}"
 vaultwarden_config_signups_verify: true
 vaultwarden_environment_variables_smtp_from: "vaultwarden@{{ exim_relay_hostname }}"
 vaultwarden_database_type: "postgres"
-
-########################################################################
-#                                                                      #
-# LanguageTool                                                         #
-#                                                                      #
-########################################################################
-
-languagetool_enabled: false
-languagetool_hostname: "{{ languagetool_hostname_label }}.{{ my_domain }}"
-languagetool_path_prefix: "{{ languagetool_path_prefix_private }}"
-languagetool_floc_optout_enabled: false
-languagetool_hsts_preload_enabled: true
-languagetool_ngrams_enabled: true
-languagetool_ngrams_langs_enabled: ["fr", "en"]
-languagetool_container_health_interval: "20s"
-# languagetool_container_extra_arguments:
-#  - "-e langtool_prometheusMonitoring=true"
-#  - "-e langtool_prometheusPort=9301"
-#  - "-e langtool_logIp=true"
-
-########################################################################
-#                                                                      #
-# forgejo                                                              #
-#                                                                      #
-########################################################################
-
-forgejo_enabled: false
-forgejo_hostname: "{{ forgejo_hostname_label }}.{{ my_domain }}"
-forgejo_floc_optout_enabled: false
-forgejo_hsts_preload_enabled: true
-forgejo_ssh_port: "{{ forgejo_ssh_port_private }}"

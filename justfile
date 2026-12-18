@@ -47,7 +47,6 @@ math-bootstrap host="math_servers" *args: (_math "bootstrap" "--limit" host args
 math-full-upgrade host="math_servers" *args: (_math "full-upgrade" "--limit" host args)
 math-reboot *args: (_math "reboot" args)
 math-run-tags tags *args: (_math "run-tags" tags args)
-math-create-vms vm="" *args: (_math "create-vms" quote(vm) args)
 
 [working-directory: math]
 _math recipe *args: sync-inventory

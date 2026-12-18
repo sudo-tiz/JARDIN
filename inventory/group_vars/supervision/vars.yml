@@ -1,4 +1,5 @@
 ---
+# Monitoring-service settings for hosts in the `supervision` group.
 ########################################################################
 #                                                                      #
 # grafana                                                              #

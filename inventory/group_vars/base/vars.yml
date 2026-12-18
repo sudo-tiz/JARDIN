@@ -1,4 +1,5 @@
 ---
+# Shared MASH settings for hosts in the `base` group.
 mash_playbook_generic_secret_key: "{{ vault_mash_playbook_generic_secret_key }}"
 ansible_python_interpreter: "/usr/bin/python3"
 devture_playbook_state_preserver_enabled: false
@@ -36,6 +37,8 @@ system_security_fail2ban_enabled: false
 
 mash_playbook_docker_installation_enabled: true
 devture_docker_sdk_for_python_installation_enabled: true
+system_cleanup_docker: true
+system_cleanup_docker_timer_enabled: true
 # docker_daemon_options: { "metrics-addr": "127.0.0.1:8092" }
 ########################################################################
 #                                                                      #
@@ -82,3 +85,21 @@ mail_domain: "{{ my_domain }}"
 mail_relay_host: 127.0.0.1
 mail_relay_port: 25
 local_bind: 127.0.0.1
+
+########################################################################
+#                                                                      #
+# backup-borg                                                          #
+#                                                                      #
+########################################################################
+
+backup_borg_enabled: true
+backup_borg_systemd_required_services_list:
+  - "docker.service"
+backup_borg_schedule: "*-*-* 05:00:00"
+backup_borg_ssh_key_private: " "
+backup_borg_location_repositories:
+  - /mnt/mash-backup
+backup_borg_container_extra_arguments:
+  - "--mount type=bind,src={{ mash_backup_dir }}/,dst=/mnt/mash-backup/"
+backup_borg_storage_encryption_passphrase: "{{ vault_backup_borg_storage_encryption_passphrase }}"
+

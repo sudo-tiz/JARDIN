@@ -1,4 +1,5 @@
 ---
+# Settings applied by math-playbook to hosts in the `math_servers` group.
 dns_resolver_immutable: true
 system_timezone_name: Europe/Paris
 larbuste_users:
@@ -40,7 +41,3 @@ math_fail2ban_service_jails:
   - name: qbittorrent
     enabled: true
     journalmatch: _SYSTEMD_UNIT=mash-qbittorrent.service
-
-# Remove stale Docker resources daily through MASH's cleanup component.
-system_cleanup_docker: true
-system_cleanup_docker_timer_enabled: true

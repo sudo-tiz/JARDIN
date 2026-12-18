@@ -1,12 +1,12 @@
+# MASH media-service settings for hosts in the `media` group.
 media_domain: "media.{{ my_domain }}"
-vm_public_hostnames: >-
-  {{
-    ([jellyfin_hostname] if jellyfin_enabled | default(false) else [])
-    + ([seerr_hostname] if seerr_enabled | default(false) else [])
-    + ([sonarr_hostname] if sonarr_enabled | default(false) else [])
-    + ([radarr_hostname] if radarr_enabled | default(false) else [])
-    + ([lidarr_hostname] if lidarr_enabled | default(false) else [])
-  }}
+jellyfin_hostname_label: jelly
+seerr_hostname_label: seerr
+jackett_hostname_label: jackett
+sonarr_hostname_label: sonarr
+radarr_hostname_label: radarr
+bazarr_hostname_label: bazarr
+qbittorrent_hostname_label: qbittorrent
 
 ########################################################################
 #                                                                      #
