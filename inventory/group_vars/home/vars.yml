@@ -19,8 +19,6 @@ postgres_connection_password: "{{ vault_postgres_connection_password }}"
 nextcloud_enabled: true
 nextcloud_hostname: "{{ nextcloud_hostname_label }}.{{ my_domain }}"
 nextcloud_database_type: "postgres"
-nextcloud_floc_optout_enabled: false
-nextcloud_hsts_preload_enabled: true
 nextcloud_app_autoupdate_enabled: true
 nextcloud_apps_to_install_custom: 
   - calendar
@@ -72,8 +70,6 @@ collabora_online_environment_variable_aliasgroup1: "https://{{ nextcloud_hostnam
 vaultwarden_enabled: true
 vaultwarden_hostname: "{{ vaultwarden_hostname_label }}.{{ my_domain }}"
 vaultwarden_path_prefix: "{{ vaultwarden_path_prefix_private }}"
-vaultwarden_floc_optout_enabled: false
-vaultwarden_hsts_preload_enabled: true
 vaultwarden_config_admin_token: "{{ vault_vaultwarden_config_admin_token }}"
 vaultwarden_config_signups_verify: true
 vaultwarden_environment_variables_smtp_from: "vaultwarden@{{ exim_relay_hostname }}"

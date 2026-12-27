@@ -60,9 +60,6 @@ grafana_provisioning_alerting_template_files:
   - name: "policies.yml"
     path: "grafana/alerting/policies.yml"
 
-grafana_floc_optout_enabled: false
-grafana_hsts_preload_enabled: true
-
 ########################################################################
 #                                                                      #
 # Prometheus                                                           #
